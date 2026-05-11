@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Quiz Hosting and Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar app-shell">
+    <a class="brand" href="index.html"><span class="brand-mark">Q</span><span><strong>Quiz Hosting</strong><small>Management System</small></span></a>
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a><a href="create-quiz.html">Create Quiz</a><a href="join.html">Join Quiz</a><a href="quizzes.html">Quizzes</a><a href="results.html">Results</a>
+    </nav>
+    <div class="auth-links">
+      <a class="btn btn-secondary" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="register.html">Register</a>
+    </div>
+    <div id="profileContainer" style="display:none; align-items:center; gap:12px;">
+      <span>Hi, <strong id="profileName"></strong></span>
+      <a href="#" id="logoutLink" class="btn btn-secondary">Sign out</a>
+    </div>
+  </header>
+
+  <main class="app-shell page-shell">
+    <section class="hero card page-hero compact-hero">
+      <div>
+        <p class="eyebrow">Account</p>
+        <h1>My Profile</h1>
+        <p class="hero-copy">Update your personal information here.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-secondary" href="dashboard.html">Back to Dashboard</a>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card panel form-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Edit Profile</p>
+            <h2>Your Information</h2>
+          </div>
+        </div>
+        <form id="profileForm" class="stacked-form">
+          <label>
+            Full Name
+            <input type="text" id="profileNameInput" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="profileEmailInput" name="email" placeholder="your@email.com" required />
+          </label>
+          <label>
+            Role
+            <select id="profileRoleInput" name="role" disabled>
+              <option value="teacher">Teacher</option>
+              <option value="student">Student</option>
+            </select>
+            <small style="color: var(--muted); margin-top: 4px; display: block;">Role cannot be changed after registration</small>
+          </label>
+          <label>
+            Teacher ID (if applicable)
+            <input type="text" id="profileTeacherIdInput" name="teacherId" placeholder="Optional" />
+          </label>
+          <div style="display: grid; gap: 12px; grid-template-columns: 1fr 1fr;">
+            <button class="btn btn-secondary" type="button" onclick="location.href='dashboard.html'">Cancel</button>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="card panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Account Security</p>
+            <h2>Change Password</h2>
+          </div>
+        </div>
+        <form id="passwordForm" class="stacked-form">
+          <label>
+            Current Password
+            <input type="password" name="currentPassword" placeholder="••••••••" required />
+          </label>
+          <label>
+            New Password
+            <input type="password" name="newPassword" placeholder="••••••••" required />
+          </label>
+          <label>
+            Confirm New Password
+            <input type="password" name="confirmPassword" placeholder="••••••••" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Update Password</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // Load and display current user info
+    function loadProfileData() {
+      const current = getCurrentUser();
+      if (!current) {
+        alert('Please log in first');
+        location.href = 'login.html';
+        return;
+      }
+      
+      document.getElementById('profileNameInput').value = current.name || '';
+      document.getElementById('profileEmailInput').value = current.email || '';
+      document.getElementById('profileRoleInput').value = current.role || 'teacher';
+      document.getElementById('profileTeacherIdInput').value = current.teacherId || '';
+    }
+
+    // Save profile changes
+    document.getElementById('profileForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const current = getCurrentUser();
+      
+      if (!current) {
+        alert('Session expired. Please log in again.');
+        location.href = 'login.html';
+        return;
+      }
+
+      const updated = {
+        name: fd.get('name').trim(),
+        email: fd.get('email').trim().toLowerCase(),
+        role: current.role, // Role stays the same
+        teacherId: fd.get('teacherId') || ''
+      };
+
+      if (!updated.name || !updated.email) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // Update current user
+      setCurrentUser(updated);
+      
+      // Also update in users list if needed
+      const users = getUsers();
+      const userIndex = users.findIndex(u => u.email === current.email);
+      if (userIndex >= 0) {
+        users[userIndex] = { ...users[userIndex], name: updated.name, email: updated.email, teacherId: updated.teacherId };
+        saveUsers(users);
+      }
+
+      alert('Profile updated successfully!');
+    });
+
+    // Handle password change
+    document.getElementById('passwordForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const current = getCurrentUser();
+      
+      if (!current) {
+        alert('Session expired. Please log in again.');
+        location.href = 'login.html';
+        return;
+      }
+
+      const users = getUsers();
+      const user = users.find(u => u.email === current.email);
+      
+      if (!user) {
+        alert('User not found.');
+        return;
+      }
+
+      if (user.password !== fd.get('currentPassword')) {
+        alert('Current password is incorrect.');
+        return;
+      }
+
+      const newPass = fd.get('newPassword');
+      const confirmPass = fd.get('confirmPassword');
+
+      if (newPass !== confirmPass) {
+        alert('New passwords do not match.');
+        return;
+      }
+
+      if (newPass.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        return;
+      }
+
+      user.password = newPass;
+      saveUsers(users);
+      alert('Password updated successfully!');
+      e.target.reset();
+    });
+
+    // Load profile on page load
+    loadProfileData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — Quiz Hosting</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar app-shell">
+    <a class="brand" href="index.html"><span class="brand-mark">Q</span><span><strong>Quiz Hosting</strong><small>Management System</small></span></a>
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a><a href="create-quiz.html">Create Quiz</a><a href="join.html">Join Quiz</a><a href="quizzes.html">Quizzes</a><a href="results.html">Results</a>
+    </nav>
+    <div class="auth-links">
+      <a class="btn btn-secondary" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="register.html">Register</a>
+    </div>
+  </header>
+
+  <main class="app-shell page-shell">
+    <section class="card auth-card">
+      <h1>Create an account</h1>
+      <p class="meta">Register as a teacher or student.</p>
+      <form id="registerForm" class="stacked-form">
+        <label>
+          Role
+          <select name="role">
+            <option value="teacher">Teacher</option>
+            <option value="student">Student</option>
+          </select>
+        </label>
+        <label>
+          Your name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required />
+        </label>
+        <label>
+          Confirm password
+          <input type="password" name="confirm" required />
+        </label>
+        <label>
+          Teacher ID (optional)
+          <input type="text" name="teacherId" placeholder="For teacher accounts" />
+        </label>
+        <div class="auth-actions">
+          <button class="btn btn-secondary" type="button" onclick="location.href='index.html'">Back</button>
+          <button class="btn btn-primary" type="submit">Create account</button>
+        </div>
+      </form>
+      <p class="muted">Already have an account? <a href="login.html">Sign in</a></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

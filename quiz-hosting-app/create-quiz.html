@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Quiz — Quiz Hosting and Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar app-shell">
+    <a class="brand" href="index.html"><span class="brand-mark">Q</span><span><strong>Quiz Hosting</strong><small>Management System</small></span></a>
+    <nav class="nav-links">
+      <a href="dashboard.html">Dashboard</a><a href="create-quiz.html">Create Quiz</a><a href="join.html">Join Quiz</a><a href="quizzes.html">Quizzes</a><a href="results.html">Results</a>
+    </nav>
+    <div class="auth-links">
+      <a class="btn btn-secondary" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="register.html">Register</a>
+    </div>
+    <div id="profileContainer" style="display:none; align-items:center; gap:12px;">
+      <span>Hi, <strong id="profileName"></strong></span>
+      <a href="#" id="logoutLink" class="btn btn-secondary">Sign out</a>
+    </div>
+  </header>
+
+  <main class="app-shell page-shell">
+    <section class="hero card page-hero compact-hero">
+      <div>
+        <p class="eyebrow">Create quiz</p>
+        <h1>Build one quiz at a time.</h1>
+        <p class="hero-copy">Enter a quiz title, timer, and question set here. Saved quizzes will appear in the list below so you can confirm they were stored correctly.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-secondary" href="quizzes.html">View Quizzes</a>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card panel form-panel" id="teacherPanel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Teacher Tools</p>
+            <h2>Create a Quiz</h2>
+          </div>
+        </div>
+        <form id="quizForm" class="stacked-form">
+          <label>
+            Quiz title
+            <input type="text" name="title" placeholder="Intro to Science" required />
+          </label>
+          <label>
+            Instructions
+            <textarea name="instructions" rows="3" placeholder="Read each question carefully before submitting."></textarea>
+          </label>
+          <div class="two-col">
+            <label>
+              Join code
+              <input type="text" name="code" placeholder="SCI101" required />
+            </label>
+            <label>
+              Timer (minutes)
+              <input type="number" name="timer" min="1" value="10" required />
+            </label>
+          </div>
+          <div class="two-col">
+            <label>
+              Negative marking
+              <select name="negativeMarking">
+                <option value="0">Disabled</option>
+                <option value="0.25">0.25 per wrong answer</option>
+                <option value="0.5">0.5 per wrong answer</option>
+              </select>
+            </label>
+            <label>
+              Scheduled for
+              <input type="datetime-local" name="scheduledFor" />
+            </label>
+          </div>
+          <label>
+            Add questions one per line using: Question | Option A | Option B | Option C | Option D | Correct Option (number or letter)
+            <textarea name="questions" rows="7" placeholder="What is 2 + 2? | 1 | 2 | 3 | 4 | 4\nWhich tag makes a link? | &lt;a&gt; | &lt;link&gt; | &lt;href&gt; | &lt;hyper&gt; | a"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Save quiz</button>
+        </form>
+      </article>
+
+      <article class="card panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Saved quizzes</p>
+            <h2>Recent entries</h2>
+          </div>
+        </div>
+        <div id="quizList" class="quiz-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
